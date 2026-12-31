@@ -1,42 +1,65 @@
-Nats Macro
+[README.md](https://github.com/user-attachments/files/37051827/README.md)
+<p align="center"><img src="assets/banner.png" alt="Nats Macro" width="100%"></p>
 
-**What moves Asian currencies, and how much of that risk can a Singapore company take off the table?**
+<h1 align="center">What moves Asian currencies, and how much of that risk can a Singapore company take off the table?</h1>
 
-Nats Macro is a weekly APAC macro model built in Python. Every run pulls 26 years of free market data from FRED and the BIS, then works through four questions in order: how currencies behave, what drives them together, how a firm should hedge them, and how to price the instruments it would use.
+<p align="center">Nats Macro is a model that answers this every week. It downloads 26 years of free market data on 11 Asia Pacific currencies and US interest rates, then tells the story in four chapters. Each chapter builds on the one before it.</p>
 
-Part 1 · Econometrics: how APAC currencies behave
+<p align="center">
+<img src="https://img.shields.io/badge/python-3.12-143167" alt="Python 3.12">
+<img src="https://img.shields.io/badge/data-FRED%20and%20BIS-143167" alt="Data from FRED and BIS">
+<img src="https://img.shields.io/badge/runs-weekly-F5C5C8" alt="Runs weekly">
+</p>
 
-![Part 1](assets/part1.png)
+<p align="center">
+<a href="#-part-1-how-wild-are-currency-markets">🎢 Markets</a> |
+<a href="#-part-2-do-asian-currencies-move-together">🧲 Factors</a> |
+<a href="#-part-3-can-a-company-protect-itself">🛡️ Hedging</a> |
+<a href="#-part-4-where-are-us-interest-rates-heading">🔮 Rates</a> |
+<a href="#run-it-yourself">Run it</a>
+</p>
 
-Daily currency moves have far more extreme days than a normal bell curve would allow. CNY and AUD are the most extreme, with excess kurtosis of 15.1 and 11.3. Add those days up into months and quarters and the extremes average out, just as the central limit theorem predicts. CNY stays jumpy the longest, because China manages its exchange rate and lets it move in steps.
+## 🎢 Part 1 How wild are currency markets?
 
-The right panel shows what pushes them around. When the US 2-year yield rises by one percentage point on a day, the yen falls by 3.6% (t = -21.2) and the Singapore dollar by 0.5% (t = -5.4). AUD and CNY show no significant link.
+<p align="center"><img src="assets/part1.png" alt="Part 1 charts" width="100%"></p>
 
-Part 2 · Factors: what drives 11 currencies together
+Picture a quiet day on the currency market. Most days are exactly that, a small move up or down. But every so often a day comes along that is far bigger than anyone expected, a surprise devaluation or a panic sell off. Economists measure how often these shock days happen with a number called excess kurtosis. Zero means shocks are as rare as a textbook bell curve predicts. Anything above zero means they happen more often than that.
 
-![Part 2](assets/part2.png)
+Look at the left chart. On a daily basis the Chinese yuan scores 15 and the Australian dollar 11, so shock days are common. Now add those days up into weeks, months and quarters, and the numbers fall towards zero. The big days get averaged in with the ordinary ones, which is exactly what the central limit theorem says should happen. The yuan calms down slowest, because China manages its currency and lets it move in occasional steps rather than every day.
 
-A principal component analysis of 6,778 trading days finds that one shared factor explains 37.8% of all daily moves across 11 APAC currencies. That factor is the US dollar: when it weakens, Asian currencies rise together, led by SGD, AUD and NZD.
+The right chart asks what pushes these currencies around. The answer is the United States. On a day when the US 2 year Treasury yield rises by one percentage point, the yen falls by 3.6 percent and the Singapore dollar by 0.5 percent. Higher US rates make holding dollars more rewarding, so money flows out of Asia. The t value tells you how sure we can be. Anything beyond 2 is statistically significant, and the yen's 21 is about as certain as economics gets. For the Australian dollar and the yuan the link is too weak to call.
 
-The second factor is a split. JPY and THB move one way while INR, MYR and KRW move the other, which fits the yen's role as a safe haven when markets turn nervous. The main factor is stable: estimated on the first and second halves of the sample, its direction matches with a cosine similarity of 0.96.
+## 🧲 Part 2 Do Asian currencies move together?
 
-Part 3 · Portfolio: hedging a Singapore company
+<p align="center"><img src="assets/part2.png" alt="Part 2 charts" width="100%"></p>
 
-![Part 3](assets/part3.png)
+If you watched 11 Asian currencies every day for 26 years, would you be watching 11 separate stories, or one story told 11 times? A method called principal component analysis answers this. It searches the data for hidden forces, called factors, that push many currencies at once, and ranks them by how much of the daily movement each one explains.
 
-Take a Singapore firm earning SGD 75m a year abroad: USD 40m, CNY 15m, JPY 12m and AUD 8m (all in SGD). It can only hedge with USD and JPY forwards. The model finds the hedge that minimises the swings in its FX gains and losses, fits it on data before 2020 and tests it on 2020 onward, data it never saw.
+The left chart shows that the first factor alone explains 38 percent of everything that happens. That force is the US dollar. When the dollar weakens, Asian currencies rise together, and when it strengthens, they fall together. Each factor after that explains far less, around 10 percent or under.
 
-The hedge cuts the firm's monthly FX risk by about 60% in the test period, from SGD 0.58m to 0.23m. The optimal USD hedge, SGD 47.0m, is larger than the USD revenue itself, because selling extra dollars also covers part of the AUD and CNY exposure that moves with the dollar.
+The right chart shows each currency's weight in the top two factors. In the dark blue bars nearly every currency leans the same way, which is the dollar effect at work, and the Singapore dollar, Australian dollar and New Zealand dollar follow it most closely. The pink bars show the second factor, a tug of war. The yen and the Thai baht sit on one side, while the Indian rupee, Malaysian ringgit and Korean won sit on the other. The yen is the region's safe haven. When investors get nervous, they buy yen and sell riskier currencies. This pattern is stable over time. The first factor measured in the first half of the sample points in almost exactly the same direction as in the second half.
 
-Part 4 · Pricing: a model of US interest rates
+## 🛡️ Part 3 Can a company protect itself?
 
-![Part 4](assets/part4.png)
+<p align="center"><img src="assets/part3.png" alt="Part 3 charts" width="100%"></p>
 
-A Vasicek model, fitted by maximum likelihood to 15 years of weekly US 2-year yields, describes how rates drift back toward a long-run level. From today's 4.85% it implies bond yields rising to 5.88% at 10 years.
+Now meet an example firm in Singapore. It earns 75 million Singapore dollars a year abroad, mostly in US dollars, but also in yuan, yen and Australian dollars. Every time those currencies move, its profits in Singapore dollars move too. The firm can protect itself with forward contracts, which lock in today's exchange rate for a future sale. The catch is that it can only buy them in US dollars and yen.
 
-Each bond is priced three ways: with the closed-form formula, by solving the Riccati differential equation numerically, and by Monte Carlo simulation. The formula and the ODE agree exactly, and every Monte Carlo price falls within its 95% interval of them.
+The left chart measures risk as how much the firm's monthly currency gain or loss swings around. Doing nothing leaves it exposed to swings of about 0.58 million Singapore dollars a month. The model works out the hedge that makes those swings as small as possible. It learns from data before 2020 and is then tested on 2020 onward, years it never saw, so this is a fair test rather than hindsight. The hedge cuts the risk by 60 percent.
 
-Run it yourself
+The right chart holds the most interesting result. The firm only earns 40 million in US dollars, but the best hedge sells 47 million forward. Why sell more dollars than it earns? Part 2 explains it. The yuan and the Australian dollar move with the US dollar, so the extra dollar sales also protect the income the firm cannot hedge directly. One honest caveat is that the cost of the forward contracts is not yet included.
+
+## 🔮 Part 4 Where are US interest rates heading?
+
+<p align="center"><img src="assets/part4.png" alt="Part 4 charts" width="100%"></p>
+
+The last chapter turns to interest rates, since they drive the currency moves in Part 1. The Vasicek model treats rates like a ball on an elastic band. They can wander up and down, but they are always pulled back towards a long run level. The model learns how strong that pull is and where the level sits from 15 years of weekly US 2 year yields.
+
+The left chart shows what the model expects. Starting from today's 4.85 percent, it prices bonds that imply yields rising to 5.88 percent for 10 year money. In other words, it expects rates to drift higher over time. Be careful with this one. The pull back to the long run level is very weak in this data, so that level, estimated at about 15 percent, is highly uncertain and the forecast should be read as a sketch rather than a prediction.
+
+The right chart is a check on the maths. Each bond is priced three different ways, with an exact formula, by solving an equation step by step on the computer, and by simulating thousands of possible future paths for rates. The formula and the step by step solution match exactly. The simulated prices differ by at most six hundredths of a cent per dollar of face value, and every gap sits inside its 95 percent error bar, so all three methods agree.
+
+## Run it yourself
 
 ```
 python3 -m pip install pandas numpy scipy statsmodels matplotlib requests tabulate
