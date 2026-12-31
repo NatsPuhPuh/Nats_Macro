@@ -1,27 +1,10 @@
-[README.md](https://github.com/user-attachments/files/37051827/README.md)
-<p align="center"><img src="assets/banner.png" alt="Nats Macro" width="100%"></p>
+<h1 align="center">What drives Asia Pacific exchange rates, and how can firms manage currency risk?</h1>
 
-<h1 align="center">What moves Asian currencies, and how much of that risk can a Singapore company take off the table?</h1>
+<p align="center">Nats Macro is a model that answers this every week. It downloads 26 years of free market data on 11 Asia Pacific currencies and US interest rates, then tells the story in four parts.</p>
 
-<p align="center">Nats Macro is a model that answers this every week. It downloads 26 years of free market data on 11 Asia Pacific currencies and US interest rates, then tells the story in four chapters. Each chapter builds on the one before it.</p>
+## 🎢 How wild are currency markets?
 
-<p align="center">
-<img src="https://img.shields.io/badge/python-3.12-143167" alt="Python 3.12">
-<img src="https://img.shields.io/badge/data-FRED%20and%20BIS-143167" alt="Data from FRED and BIS">
-<img src="https://img.shields.io/badge/runs-weekly-F5C5C8" alt="Runs weekly">
-</p>
-
-<p align="center">
-<a href="#-part-1-how-wild-are-currency-markets">🎢 Markets</a> |
-<a href="#-part-2-do-asian-currencies-move-together">🧲 Factors</a> |
-<a href="#-part-3-can-a-company-protect-itself">🛡️ Hedging</a> |
-<a href="#-part-4-where-are-us-interest-rates-heading">🔮 Rates</a> |
-<a href="#run-it-yourself">Run it</a>
-</p>
-
-## 🎢 Part 1 How wild are currency markets?
-
-<p align="center"><img src="assets/part1.png" alt="Part 1 charts" width="100%"></p>
+<p align="center"><img src="graphics/part1.png" alt="Part 1 charts" width="100%"></p>
 
 Picture a quiet day on the currency market. Most days are exactly that, a small move up or down. But every so often a day comes along that is far bigger than anyone expected, a surprise devaluation or a panic sell off. Economists measure how often these shock days happen with a number called excess kurtosis. Zero means shocks are as rare as a textbook bell curve predicts. Anything above zero means they happen more often than that.
 
@@ -29,9 +12,9 @@ Look at the left chart. On a daily basis the Chinese yuan scores 15 and the Aust
 
 The right chart asks what pushes these currencies around. The answer is the United States. On a day when the US 2 year Treasury yield rises by one percentage point, the yen falls by 3.6 percent and the Singapore dollar by 0.5 percent. Higher US rates make holding dollars more rewarding, so money flows out of Asia. The t value tells you how sure we can be. Anything beyond 2 is statistically significant, and the yen's 21 is about as certain as economics gets. For the Australian dollar and the yuan the link is too weak to call.
 
-## 🧲 Part 2 Do Asian currencies move together?
+## 🧲 Do Asian currencies move together?
 
-<p align="center"><img src="assets/part2.png" alt="Part 2 charts" width="100%"></p>
+<p align="center"><img src="graphics/part2.png" alt="Part 2 charts" width="100%"></p>
 
 If you watched 11 Asian currencies every day for 26 years, would you be watching 11 separate stories, or one story told 11 times? A method called principal component analysis answers this. It searches the data for hidden forces, called factors, that push many currencies at once, and ranks them by how much of the daily movement each one explains.
 
@@ -39,9 +22,9 @@ The left chart shows that the first factor alone explains 38 percent of everythi
 
 The right chart shows each currency's weight in the top two factors. In the dark blue bars nearly every currency leans the same way, which is the dollar effect at work, and the Singapore dollar, Australian dollar and New Zealand dollar follow it most closely. The pink bars show the second factor, a tug of war. The yen and the Thai baht sit on one side, while the Indian rupee, Malaysian ringgit and Korean won sit on the other. The yen is the region's safe haven. When investors get nervous, they buy yen and sell riskier currencies. This pattern is stable over time. The first factor measured in the first half of the sample points in almost exactly the same direction as in the second half.
 
-## 🛡️ Part 3 Can a company protect itself?
+## 🛡️ Can a company protect itself?
 
-<p align="center"><img src="assets/part3.png" alt="Part 3 charts" width="100%"></p>
+<p align="center"><img src="graphics/part3.png" alt="Part 3 charts" width="100%"></p>
 
 Now meet an example firm in Singapore. It earns 75 million Singapore dollars a year abroad, mostly in US dollars, but also in yuan, yen and Australian dollars. Every time those currencies move, its profits in Singapore dollars move too. The firm can protect itself with forward contracts, which lock in today's exchange rate for a future sale. The catch is that it can only buy them in US dollars and yen.
 
@@ -49,9 +32,9 @@ The left chart measures risk as how much the firm's monthly currency gain or los
 
 The right chart holds the most interesting result. The firm only earns 40 million in US dollars, but the best hedge sells 47 million forward. Why sell more dollars than it earns? Part 2 explains it. The yuan and the Australian dollar move with the US dollar, so the extra dollar sales also protect the income the firm cannot hedge directly. One honest caveat is that the cost of the forward contracts is not yet included.
 
-## 🔮 Part 4 Where are US interest rates heading?
+## 🔮 Where are US interest rates heading?
 
-<p align="center"><img src="assets/part4.png" alt="Part 4 charts" width="100%"></p>
+<p align="center"><img src="graphics/part4.png" alt="Part 4 charts" width="100%"></p>
 
 The last chapter turns to interest rates, since they drive the currency moves in Part 1. The Vasicek model treats rates like a ball on an elastic band. They can wander up and down, but they are always pulled back towards a long run level. The model learns how strong that pull is and where the level sits from 15 years of weekly US 2 year yields.
 
